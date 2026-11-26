@@ -1,0 +1,159 @@
+
+.product-form-container {
+    width: 100%;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    box-sizing: border-box;
+}
+
+/* Header */
+
+.product-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 35px;
+}
+
+.product-form-header h2 {
+    font-size: 27px;
+    color: #1e293b;
+    margin: 0 0 10px;
+    font-weight: 600;
+}
+
+.product-form-header p {
+    color: #8491a5;
+    font-size: 15px;
+    margin: 0;
+}
+
+.product-form-close {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 10px;
+    background: #fff1f2;
+    color: #ef4444;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.product-form-close:hover {
+    background: #ffe0e3;
+}
+
+/* Form */
+
+.product-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.product-form label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #334155;
+    margin-top: 8px;
+}
+
+.product-form input {
+    width: 100%;
+    height: 58px;
+    padding: 0 17px;
+    border: 1px solid #d8e0ed;
+    border-radius: 11px;
+    outline: none;
+    font-size: 16px;
+    color: #1e293b;
+    background: #ffffff;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.product-form input::placeholder {
+    color: #a0aabc;
+}
+
+.product-form input:focus {
+    border-color: #5846d4;
+    box-shadow: 0 0 0 3px rgba(88, 70, 212, 0.1);
+}
+
+/* Buttons */
+
+.product-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.form-cancel-btn,
+.form-submit-btn {
+    min-width: 115px;
+    height: 56px;
+    padding: 0 25px;
+    border: none;
+    border-radius: 11px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-cancel-btn {
+    background: #eef0f4;
+    color: #475569;
+}
+
+.form-cancel-btn:hover {
+    background: #dfe3eb;
+}
+
+.form-submit-btn {
+    background: #5141c9;
+    color: #ffffff;
+}
+
+.form-submit-btn:hover {
+    background: #4031ad;
+    transform: translateY(-2px);
+}
+
+.form-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+    .product-form-container {
+        padding: 20px;
+    }
+
+    .product-form-header h2 {
+        font-size: 21px;
+    }
+
+    .product-form input {
+        height: 50px;
+        font-size: 14px;
+    }
+
+    .product-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .form-cancel-btn,
+    .form-submit-btn {
+        width: 100%;
+    }
+}

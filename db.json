@@ -1,0 +1,594 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "title": "Psychology of Money",
+      "author": "Morgan Housel",
+      "category": "Finance",
+      "price": 380,
+      "rating": 4.9,
+      "reviews": 220,
+      "description": "Timeless lessons about wealth, greed, and happiness.",
+      "image": "https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg",
+      "stock": 18,
+      "isDeleted": true
+    },
+    {
+      "id": "2",
+      "title": "Wings of Fire",
+      "author": "A. P. J. Abdul Kalam",
+      "category": "Biography",
+      "price": 320,
+      "rating": 4.8,
+      "reviews": 260,
+      "description": "The inspiring autobiography of Dr. A. P. J. Abdul Kalam.",
+      "image": "https://covers.openlibrary.org/b/isbn/9788173711466-L.jpg",
+      "stock": 11,
+      "isDeleted": false
+    },
+    {
+      "id": "3",
+      "title": "The Monk Who Sold His Ferrari",
+      "author": "Robin Sharma",
+      "category": "Self Help",
+      "price": 350,
+      "rating": 4.7,
+      "reviews": 175,
+      "description": "A story about personal growth, happiness, and finding purpose.",
+      "image": "https://covers.openlibrary.org/b/isbn/9780062515674-L.jpg",
+      "stock": 13
+    },
+    {
+      "id": "4",
+      "title": "The Alchemist",
+      "author": "Paulo Coelho",
+      "category": "Fiction",
+      "price": 350,
+      "rating": 4.7,
+      "reviews": 200,
+      "description": "A story about dreams and following your heart.",
+      "image": "https://covers.openlibrary.org/b/isbn/9780062315007-L.jpg",
+      "stock": 12
+    },
+    {
+      "id": "5",
+      "title": "The Power of Now",
+      "author": "Eckhart Tolle",
+      "category": "Self Help",
+      "price": 375,
+      "rating": 4.6,
+      "reviews": 145,
+      "description": "A guide to living in the present moment.",
+      "image": "https://covers.openlibrary.org/b/isbn/9781577314806-L.jpg",
+      "stock": 16
+    },
+    {
+      "id": "6",
+      "title": "The 5 AM Club",
+      "author": "Robin Sharma",
+      "category": "Self Help",
+      "price": 420,
+      "rating": 4.5,
+      "reviews": 130,
+      "description": "A story about building a productive morning routine.",
+      "image": "https://covers.openlibrary.org/b/isbn/9781443456623-L.jpg",
+      "stock": 14
+    },
+    {
+      "id": "7",
+      "title": "The Book Thief",
+      "author": "Markus Zusak",
+      "category": "Historical Fiction",
+      "price": 390,
+      "rating": 4.7,
+      "reviews": 175,
+      "description": "A moving story set in Germany during World War II.",
+      "image": "https://covers.openlibrary.org/b/isbn/9780375842207-L.jpg",
+      "stock": 9
+    },
+    {
+      "id": "8",
+      "title": "The Silent Patient",
+      "author": "Alex Michaelides",
+      "category": "Thriller",
+      "price": 410,
+      "rating": 4.6,
+      "reviews": 160,
+      "description": "A psychological thriller about a woman who stops speaking.",
+      "image": "https://covers.openlibrary.org/b/isbn/9781250301697-L.jpg",
+      "stock": 11
+    },
+    {
+      "id": "9",
+      "title": "To Kill a Mockingbird",
+      "author": "Harper Lee",
+      "category": "Classic",
+      "price": 300,
+      "rating": 4.8,
+      "reviews": 210,
+      "description": "A classic novel about justice and childhood.",
+      "image": "https://covers.openlibrary.org/b/isbn/9780061120084-L.jpg",
+      "stock": 13
+    },
+    {
+      "id": "10",
+      "title": "The Lord of the Rings",
+      "author": "J. R. R. Tolkien",
+      "category": "Fantasy",
+      "price": 550,
+      "rating": 4.9,
+      "reviews": 240,
+      "description": "An epic fantasy adventure across Middle-earth.",
+      "image": "https://covers.openlibrary.org/b/isbn/9780618640157-L.jpg",
+      "stock": 8
+    },
+    {
+      "id": "11",
+      "title": "Atomic Habits",
+      "author": "James Clear",
+      "category": "Self Help",
+      "price": 450,
+      "rating": 4.9,
+      "reviews": 310,
+      "description": "Learn how small habits create big changes.",
+      "image": "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
+      "stock": 20
+    },
+    {
+      "id": "12",
+      "title": "Rich Dad Poor Dad",
+      "author": "Robert T. Kiyosaki",
+      "category": "Finance",
+      "price": 400,
+      "rating": 4.8,
+      "reviews": 280,
+      "description": "Learn about money, investing, and financial freedom.",
+      "image": "https://covers.openlibrary.org/b/isbn/9781612680194-L.jpg",
+      "stock": 15
+    },
+    {
+      "id": "13",
+      "title": "Ikigai",
+      "author": "Hector Garcia",
+      "category": "Self Help",
+      "price": 350,
+      "rating": 4.7,
+      "reviews": 190,
+      "description": "Discover the Japanese secret to a happy and meaningful life.",
+      "image": "https://covers.openlibrary.org/b/isbn/9780143130727-L.jpg",
+      "stock": 17
+    },
+    {
+      "id": "14",
+      "title": "Aadujeevitham",
+      "author": "Benyamin",
+      "category": "Malayalam Fiction",
+      "price": 300,
+      "rating": 4.9,
+      "reviews": 250,
+      "description": "A powerful story of Najeeb and his struggles in the Arabian desert.",
+      "image": "https://covers.openlibrary.org/b/isbn/9788184231175-L.jpg",
+      "stock": 12
+    }
+  ],
+  "users": [
+    {
+      "name": "jaishal",
+      "email": "jaishal@gmail.com",
+      "password": "jaishal",
+      "id": "-4DEA1FFMQ4",
+      "status": "Active"
+    },
+    {
+      "name": "jaseel",
+      "email": "jaseel@gmail.com",
+      "password": "jaseel",
+      "id": "bp1Kf3IUYhc",
+      "status": "Active"
+    },
+    {
+      "name": "rahuf",
+      "email": "rahuf@gmail.com",
+      "password": "rahufrahuf",
+      "id": "n0XqduPlUqg",
+      "status": "Active"
+    },
+    {
+      "name": "ijaas",
+      "email": "ijaas@gmail.com",
+      "password": "ijaaas",
+      "id": "MAcLyIFOD7s",
+      "status": "Active"
+    }
+  ],
+  "carts": [
+    {
+      "userId": "-4DEA1FFMQ4",
+      "items": [
+        {
+          "id": "2",
+          "title": "Wings of Fire",
+          "author": "A. P. J. Abdul Kalam",
+          "category": "Biography",
+          "price": 320,
+          "rating": 4.8,
+          "reviews": 260,
+          "description": "The inspiring autobiography of Dr. A. P. J. Abdul Kalam.",
+          "image": "https://covers.openlibrary.org/b/isbn/9788173711466-L.jpg",
+          "stock": 11,
+          "isDeleted": false,
+          "quantity": 1
+        }
+      ],
+      "id": "T22kItHMr1I"
+    },
+    {
+      "userId": "bp1Kf3IUYhc",
+      "items": [],
+      "id": "2qhyj20YerI"
+    },
+    {
+      "userId": "n0XqduPlUqg",
+      "items": [],
+      "id": "gbEh5q83OhM"
+    },
+    {
+      "userId": "MAcLyIFOD7s",
+      "items": [],
+      "id": "1DspV42Jwj0"
+    }
+  ],
+  "wishlists": [
+    {
+      "userId": "-4DEA1FFMQ4",
+      "items": [],
+      "id": "jdGdgQbdZUc"
+    },
+    {
+      "userId": "bp1Kf3IUYhc",
+      "items": [
+        {
+          "id": "1",
+          "title": "The Psychology of Money",
+          "author": "Morgan Housel",
+          "category": "Finance",
+          "price": 380,
+          "rating": 4.9,
+          "reviews": 220,
+          "description": "Timeless lessons about wealth, greed, and happiness.",
+          "image": "https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg",
+          "stock": 18
+        },
+        {
+          "id": "2",
+          "title": "Wings of Fire",
+          "author": "A. P. J. Abdul Kalam",
+          "category": "Biography",
+          "price": 320,
+          "rating": 4.8,
+          "reviews": 260,
+          "description": "The inspiring autobiography of Dr. A. P. J. Abdul Kalam.",
+          "image": "https://covers.openlibrary.org/b/isbn/9788173711466-L.jpg",
+          "stock": 11
+        },
+        {
+          "id": "3",
+          "title": "The Monk Who Sold His Ferrari",
+          "author": "Robin Sharma",
+          "category": "Self Help",
+          "price": 350,
+          "rating": 4.7,
+          "reviews": 175,
+          "description": "A story about personal growth, happiness, and finding purpose.",
+          "image": "https://covers.openlibrary.org/b/isbn/9780062515674-L.jpg",
+          "stock": 13
+        },
+        {
+          "id": "4",
+          "title": "The Alchemist",
+          "author": "Paulo Coelho",
+          "category": "Fiction",
+          "price": 350,
+          "rating": 4.7,
+          "reviews": 200,
+          "description": "A story about dreams and following your heart.",
+          "image": "https://covers.openlibrary.org/b/isbn/9780062315007-L.jpg",
+          "stock": 12
+        }
+      ],
+      "id": "GF_vWMYxFMY"
+    },
+    {
+      "userId": "n0XqduPlUqg",
+      "items": [
+        {
+          "id": "11",
+          "title": "Atomic Habits",
+          "author": "James Clear",
+          "category": "Self Help",
+          "price": 450,
+          "rating": 4.9,
+          "reviews": 310,
+          "description": "Learn how small habits create big changes.",
+          "image": "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
+          "stock": 20
+        },
+        {
+          "id": "10",
+          "title": "The Lord of the Rings",
+          "author": "J. R. R. Tolkien",
+          "category": "Fantasy",
+          "price": 550,
+          "rating": 4.9,
+          "reviews": 240,
+          "description": "An epic fantasy adventure across Middle-earth.",
+          "image": "https://covers.openlibrary.org/b/isbn/9780618640157-L.jpg",
+          "stock": 8
+        }
+      ],
+      "id": "-2Qm3qccJl0"
+    },
+    {
+      "userId": "MAcLyIFOD7s",
+      "items": [
+        {
+          "id": "1",
+          "title": "The Psychology of Money",
+          "author": "Morgan Housel",
+          "category": "Finance",
+          "price": 380,
+          "rating": 4.9,
+          "reviews": 220,
+          "description": "Timeless lessons about wealth, greed, and happiness.",
+          "image": "https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg",
+          "stock": 18
+        },
+        {
+          "id": "5",
+          "title": "The Power of Now",
+          "author": "Eckhart Tolle",
+          "category": "Self Help",
+          "price": 375,
+          "rating": 4.6,
+          "reviews": 145,
+          "description": "A guide to living in the present moment.",
+          "image": "https://covers.openlibrary.org/b/isbn/9781577314806-L.jpg",
+          "stock": 16
+        }
+      ],
+      "id": "DheSvpk2t_E"
+    }
+  ],
+  "orders": [
+    {
+      "userId": "-4DEA1FFMQ4",
+      "items": [
+        {
+          "id": "1",
+          "title": "The Psychology of Money",
+          "author": "Morgan Housel",
+          "category": "Finance",
+          "price": 380,
+          "rating": 4.9,
+          "reviews": 220,
+          "description": "Timeless lessons about wealth, greed, and happiness.",
+          "image": "https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg",
+          "stock": 18,
+          "quantity": 2
+        },
+        {
+          "id": "10",
+          "title": "The Lord of the Rings",
+          "author": "J. R. R. Tolkien",
+          "category": "Fantasy",
+          "price": 550,
+          "rating": 4.9,
+          "reviews": 240,
+          "description": "An epic fantasy adventure across Middle-earth.",
+          "image": "https://covers.openlibrary.org/b/isbn/9780618640157-L.jpg",
+          "stock": 8,
+          "quantity": 2
+        },
+        {
+          "id": "11",
+          "title": "Atomic Habits",
+          "author": "James Clear",
+          "category": "Self Help",
+          "price": 450,
+          "rating": 4.9,
+          "reviews": 310,
+          "description": "Learn how small habits create big changes.",
+          "image": "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
+          "stock": 20,
+          "quantity": 2
+        }
+      ],
+      "address": "manjeri thurakkal",
+      "phone": "1234567899",
+      "total": 2760,
+      "date": "2026-11-24T05:36:00.428Z",
+      "status": "Pending",
+      "id": "xU3Bc2jvw28"
+    },
+    {
+      "userId": "-4DEA1FFMQ4",
+      "items": [
+        {
+          "id": "6",
+          "title": "The 5 AM Club",
+          "author": "Robin Sharma",
+          "category": "Self Help",
+          "price": 420,
+          "rating": 4.5,
+          "reviews": 130,
+          "description": "A story about building a productive morning routine.",
+          "image": "https://covers.openlibrary.org/b/isbn/9781443456623-L.jpg",
+          "stock": 14,
+          "quantity": 3
+        }
+      ],
+      "address": "liyana house",
+      "phone": "8349384662",
+      "total": 1260,
+      "date": "2026-11-24T09:12:44.083Z",
+      "status": "Delivered",
+      "id": "ljXhxYyMb7o"
+    },
+    {
+      "userId": "bp1Kf3IUYhc",
+      "items": [
+        {
+          "id": "5",
+          "title": "The Power of Now",
+          "author": "Eckhart Tolle",
+          "category": "Self Help",
+          "price": 375,
+          "rating": 4.6,
+          "reviews": 145,
+          "description": "A guide to living in the present moment.",
+          "image": "https://covers.openlibrary.org/b/isbn/9781577314806-L.jpg",
+          "stock": 16,
+          "quantity": 1
+        },
+        {
+          "id": "6",
+          "title": "The 5 AM Club",
+          "author": "Robin Sharma",
+          "category": "Self Help",
+          "price": 420,
+          "rating": 4.5,
+          "reviews": 130,
+          "description": "A story about building a productive morning routine.",
+          "image": "https://covers.openlibrary.org/b/isbn/9781443456623-L.jpg",
+          "stock": 14,
+          "quantity": 1
+        },
+        {
+          "id": "7",
+          "title": "The Book Thief",
+          "author": "Markus Zusak",
+          "category": "Historical Fiction",
+          "price": 390,
+          "rating": 4.7,
+          "reviews": 175,
+          "description": "A moving story set in Germany during World War II.",
+          "image": "https://covers.openlibrary.org/b/isbn/9780375842207-L.jpg",
+          "stock": 9,
+          "quantity": 1
+        },
+        {
+          "id": "8",
+          "title": "The Silent Patient",
+          "author": "Alex Michaelides",
+          "category": "Thriller",
+          "price": 410,
+          "rating": 4.6,
+          "reviews": 160,
+          "description": "A psychological thriller about a woman who stops speaking.",
+          "image": "https://covers.openlibrary.org/b/isbn/9781250301697-L.jpg",
+          "stock": 11,
+          "quantity": 1
+        }
+      ],
+      "address": "Malappuram,kozhikode",
+      "phone": "0987654321",
+      "total": 1595,
+      "date": "2026-11-25T05:29:26.979Z",
+      "status": "Shipped",
+      "id": "TZGR064aZ6k"
+    },
+    {
+      "userId": "n0XqduPlUqg",
+      "items": [
+        {
+          "id": "14",
+          "title": "Aadujeevitham",
+          "author": "Benyamin",
+          "category": "Malayalam Fiction",
+          "price": 300,
+          "rating": 4.9,
+          "reviews": 250,
+          "description": "A powerful story of Najeeb and his struggles in the Arabian desert.",
+          "image": "https://covers.openlibrary.org/b/isbn/9788184231175-L.jpg",
+          "stock": 12,
+          "quantity": 1
+        }
+      ],
+      "address": "pandikkad, manjeri",
+      "phone": "2143658709",
+      "total": 300,
+      "date": "2026-11-25T05:31:47.788Z",
+      "status": "Delivered",
+      "id": "M3U3S-i8MA8"
+    },
+    {
+      "userId": "MAcLyIFOD7s",
+      "items": [
+        {
+          "id": "15",
+          "title": "Balyakalasakhi",
+          "author": "Vaikom Muhammad Basheer",
+          "category": "Malayalam Fiction",
+          "price": 250,
+          "rating": 4.8,
+          "reviews": 180,
+          "description": "A beautiful Malayalam love story about Majeed and Suhra.",
+          "image": "https://covers.openlibrary.org/b/isbn/9788171300099-L.jpg",
+          "stock": 10,
+          "quantity": 1
+        },
+        {
+          "id": "13",
+          "title": "Ikigai",
+          "author": "Hector Garcia",
+          "category": "Self Help",
+          "price": 350,
+          "rating": 4.7,
+          "reviews": 190,
+          "description": "Discover the Japanese secret to a happy and meaningful life.",
+          "image": "https://covers.openlibrary.org/b/isbn/9780143130727-L.jpg",
+          "stock": 17,
+          "quantity": 1
+        }
+      ],
+      "address": "mangalaseri,manjeri",
+      "phone": "9078563412",
+      "total": 600,
+      "date": "2026-11-25T05:33:50.045Z",
+      "status": "Cancelled",
+      "id": "I_C3Qk4R_aM"
+    },
+    {
+      "userId": "MAcLyIFOD7s",
+      "items": [
+        {
+          "id": "2",
+          "title": "Wings of Fire",
+          "author": "A. P. J. Abdul Kalam",
+          "category": "Biography",
+          "price": 320,
+          "rating": 4.8,
+          "reviews": 260,
+          "description": "The inspiring autobiography of Dr. A. P. J. Abdul Kalam.",
+          "image": "https://covers.openlibrary.org/b/isbn/9788173711466-L.jpg",
+          "stock": 11,
+          "quantity": 1
+        }
+      ],
+      "address": "manjeri",
+      "phone": "9078563412",
+      "total": 320,
+      "date": "2026-11-25T05:53:55.029Z",
+      "status": "Placed",
+      "id": "GDUNwLeRezA"
+    }
+  ],
+  "admins": [
+    {
+      "id": "1",
+      "email": "admin@gmail.com",
+      "password": "admin123"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

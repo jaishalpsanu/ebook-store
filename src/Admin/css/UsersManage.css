@@ -1,0 +1,360 @@
+
+.users-manage {
+    width: 100%;
+    padding: 28px;
+    box-sizing: border-box;
+    background: #f5f6fc;
+    min-height: 100%;
+}
+
+/* Header */
+.users-header {
+    margin-bottom: 28px;
+}
+
+.users-header h1 {
+    font-size: 27px;
+    color: #25234a;
+    margin: 0 0 7px;
+    font-weight: 700;
+}
+
+.users-header p {
+    color: #85869a;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Summary Cards */
+.users-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(200px, 1fr));
+    gap: 22px;
+    margin-bottom: 28px;
+}
+
+.user-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 23px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(42, 39, 91, 0.05);
+    border: 1px solid #eeeefa;
+    transition: 0.3s;
+}
+
+.user-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 25px rgba(42, 39, 91, 0.09);
+}
+
+.user-card-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+}
+
+.total-card .user-card-icon {
+    background: #eeecff;
+}
+
+.blocked-card .user-card-icon {
+    background: #fff0f1;
+}
+
+.user-card p {
+    color: #85869a;
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+.user-card h2 {
+    color: #28264c;
+    font-size: 27px;
+    margin: 0;
+    font-weight: 700;
+}
+
+.total-card {
+    border-left: 4px solid #6658df;
+}
+
+.blocked-card {
+    border-left: 4px solid #e34b59;
+}
+
+/* Table Container */
+.users-table-container {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #eeeefa;
+    box-shadow: 0 5px 20px rgba(42, 39, 91, 0.05);
+    min-width: 0;
+}
+
+.users-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.users-table-header h2 {
+    color: #28264c;
+    font-size: 19px;
+    margin: 0 0 6px;
+}
+
+.users-table-header p {
+    color: #9999aa;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Search */
+.user-search {
+    width: 230px;
+    padding: 11px 14px;
+    border: 1px solid #e3e3ef;
+    border-radius: 9px;
+    outline: none;
+    font-size: 13px;
+    color: #33334d;
+    transition: 0.2s;
+}
+
+.user-search:focus {
+    border-color: #6658df;
+    box-shadow: 0 0 0 3px rgba(102, 88, 223, 0.1);
+}
+
+.user-search::placeholder {
+    color: #aaaabb;
+}
+
+/* Table */
+.users-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.users-table {
+    width: 100%;
+    min-width: 550px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.users-table thead {
+    background: #f7f7fc;
+}
+
+.users-table th {
+    color: #85859b;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.users-table td {
+    padding: 16px;
+    border-bottom: 1px solid #f0f0f5;
+    color: #55556b;
+    font-size: 13px;
+}
+
+.users-table tbody tr {
+    transition: 0.2s;
+}
+
+.users-table tbody tr:hover {
+    background: #fafaff;
+}
+
+.users-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.user-id {
+    color: #7773c5 !important;
+    font-weight: 600;
+}
+
+/* User Avatar */
+.user-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #34334e;
+    font-weight: 600;
+}
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7667ed, #a49aff);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Status Button */
+.user-status-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.user-status-btn.active {
+    color: #138653;
+    background: #e7f8ef;
+}
+
+.user-status-btn.active:hover {
+    background: #c9f0da;
+}
+
+.user-status-btn.blocked {
+    color: #dc3545;
+    background: #fff0f1;
+}
+
+.user-status-btn.blocked:hover {
+    background: #ffdcdf;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* Empty / Loading / Error */
+.no-users,
+.users-message,
+.users-error {
+    text-align: center;
+    padding: 25px !important;
+    color: #85859b !important;
+}
+
+.users-error {
+    color: #dc3545 !important;
+}
+
+/* Pagination */
+.users-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #f0f0f5;
+}
+
+.users-pagination p {
+    color: #9292a4;
+    font-size: 13px;
+    margin: 0;
+}
+
+.pagination-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pagination-buttons button {
+    padding: 9px 14px;
+    border: 1px solid #e5e4f1;
+    background: #ffffff;
+    color: #6658df;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.pagination-buttons button:hover:not(:disabled) {
+    background: #6658df;
+    color: #ffffff;
+}
+
+.pagination-buttons button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pagination-buttons span {
+    color: #55556b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .users-manage {
+        padding: 18px;
+    }
+
+    .users-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .users-table-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .user-search {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .users-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .users-manage {
+        padding: 12px;
+    }
+
+    .users-table-container {
+        padding: 15px;
+    }
+
+    .users-header h1 {
+        font-size: 22px;
+    }
+
+    .pagination-buttons {
+        gap: 8px;
+    }
+}

@@ -1,0 +1,274 @@
+
+.order-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(20, 20, 45, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.order-modal {
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+}
+
+/* HEADER */
+
+.order-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #eeeef5;
+}
+
+.order-modal-header h2 {
+    margin: 0;
+    color: #252344;
+    font-size: 23px;
+}
+
+.order-modal-header p {
+    margin: 6px 0 0;
+    color: #85849a;
+    font-size: 13px;
+}
+
+.close-modal {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: #f0efff;
+    color: #5145cd;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* SUCCESS */
+
+.success-heading {
+    text-align: center;
+    padding: 22px 10px;
+}
+
+.success-icon {
+    width: 50px;
+    height: 50px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #dcfce9;
+    color: #059669;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.success-heading h3 {
+    color: #252344;
+    font-size: 19px;
+    margin: 12px 0 5px;
+}
+
+.success-heading p {
+    color: #85849a;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* CUSTOMER DETAILS */
+
+.order-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.order-info-card {
+    padding: 15px;
+    background: #f7f7ff;
+    border: 1px solid #eeeefe;
+    border-radius: 9px;
+    min-width: 0;
+}
+
+.order-info-card span {
+    display: block;
+    color: #85849a;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.order-info-card strong {
+    display: block;
+    color: #34334f;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* STATUS */
+
+.modal-status {
+    display: inline-block;
+    width: fit-content;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.modal-status.pending {
+    background: #fff3d6;
+    color: #b77908;
+}
+
+.modal-status.shipped {
+    background: #e2edff;
+    color: #2563eb;
+}
+
+.modal-status.delivered {
+    background: #dcfce9;
+    color: #07834f;
+}
+
+/* ADDRESS */
+
+.order-address {
+    margin-top: 20px;
+    padding: 16px;
+    background: #f7f7ff;
+    border-radius: 9px;
+}
+
+.order-address h3,
+.modal-products h3 {
+    color: #34334f;
+    font-size: 15px;
+    margin: 0 0 12px;
+}
+
+.order-address p {
+    color: #77768d;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* PRODUCTS */
+
+.modal-products {
+    margin-top: 22px;
+}
+
+.modal-product {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid #eeeef5;
+}
+
+.modal-product-details {
+    min-width: 0;
+}
+
+.modal-product-details strong {
+    display: block;
+    color: #34334f;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.modal-product-details span {
+    display: block;
+    color: #85849a;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.modal-product > strong {
+    color: #059669;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* TOTAL */
+
+.modal-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    padding: 18px;
+    background: #f0efff;
+    border-radius: 9px;
+}
+
+.modal-total span {
+    color: #5145cd;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.modal-total h2 {
+    color: #5145cd;
+    font-size: 23px;
+    margin: 0;
+}
+
+/* CLOSE BUTTON */
+
+.close-order-btn {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #5145cd, #7569e8);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.close-order-btn:hover {
+    background: #37308b;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .order-modal-overlay {
+        padding: 10px;
+    }
+
+    .order-modal {
+        padding: 16px;
+        max-height: 95vh;
+    }
+
+    .order-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .order-modal-header h2 {
+        font-size: 20px;
+    }
+
+    .modal-total h2 {
+        font-size: 20px;
+    }
+}

@@ -1,0 +1,173 @@
+
+.archive-page {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+    background: #f8fafc;
+    min-height: 100vh;
+}
+
+.archive-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.archive-header h1 {
+    font-size: 28px;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.archive-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.archive-count {
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.archive-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.archive-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.archive-image {
+    width: 75px;
+    height: 95px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.archive-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.archive-info h3 {
+    font-size: 16px;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.archive-info p {
+    color: #475569;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.archive-status {
+    display: inline-block;
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.archive-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.restore-btn,
+.permanent-delete-btn {
+    padding: 10px 14px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.restore-btn {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.restore-btn:hover {
+    background: #bbf7d0;
+}
+
+.permanent-delete-btn {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.permanent-delete-btn:hover {
+    background: #fecaca;
+}
+
+.archive-empty {
+    background: white;
+    padding: 60px 20px;
+    text-align: center;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.archive-empty h2 {
+    color: #334155;
+    margin-bottom: 10px;
+}
+
+.archive-empty p {
+    color: #64748b;
+}
+
+@media (max-width: 768px) {
+    .archive-page {
+        padding: 18px;
+    }
+
+    .archive-header {
+        align-items: flex-start;
+    }
+
+    .archive-card {
+        flex-wrap: wrap;
+    }
+
+    .archive-info {
+        min-width: 150px;
+    }
+
+    .archive-actions {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .archive-header {
+        flex-direction: column;
+    }
+
+    .archive-actions {
+        flex-direction: column;
+    }
+
+    .archive-actions button {
+        width: 100%;
+    }
+}
