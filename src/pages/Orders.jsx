@@ -2,7 +2,7 @@
 import { useEffect } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import { useAuth } from "../context/AuthContext"
-import { fetchOrders } from "../features/orderSlice"
+import { fetchOrders} from "../features/orderSlice"
 
 function Orders() {
   const dispatch = useDispatch()
@@ -18,6 +18,10 @@ function Orders() {
       dispatch(fetchOrders(user.id))
     }
   }, [dispatch, user])
+
+
+
+
 
   return (
     <section className="min-h-screen bg-green-50 py-16 px-6 md:px-12">
@@ -99,6 +103,7 @@ function Orders() {
               </div>
 
             </div>
+           
           ))}
 
         </div>

@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
-import {fetchUsers,updateUserStatus} from "../features/userSlice"
+import { fetchUsers, updateUserStatus } from "../features/userSlice"
 import "./css/UsersManage.css"
 
 function UserManage() {
@@ -20,10 +20,9 @@ function UserManage() {
         dispatch(fetchUsers())
     }, [dispatch])
 
-    // Active / Blocked toggle
+    // Active Blocked toggle
     const handleStatusChange = (user) => {
-        const newStatus =
-            user.status === "Blocked" ? "Active" : "Blocked"
+        const newStatus = user.status === "Blocked" ? "Active" : "Blocked"
 
         dispatch(updateUserStatus({
             id: user.id,
@@ -33,8 +32,7 @@ function UserManage() {
 
     // Search by name only
     const filteredUsers = users.filter((user) => {
-        const name =
-            user.name || user.fullName || user.username || ""
+        const name =user.name
 
         return name.toLowerCase().includes(search.toLowerCase())
     })
@@ -50,9 +48,8 @@ function UserManage() {
     )
 
     // Summary
-    const blockedUsers = users.filter(
-        (user) => user.status === "Blocked"
-    ).length
+    const blockedUsers = users.filter((user) =>
+         user.status === "Blocked").length
 
     const handleSearch = (value) => {
         setSearch(value)
@@ -132,12 +129,7 @@ function UserManage() {
 
                                 <tbody>
                                     {currentUsers.map((user) => {
-                                        const name =
-                                            user.name ||
-                                            user.fullName ||
-                                            user.username ||
-                                            "N/A"
-
+                                        const name = user.name 
                                         const status = user.status || "Active"
 
                                         return (
@@ -155,15 +147,14 @@ function UserManage() {
                                                     </div>
                                                 </td>
 
-                                                <td>{user.email || "N/A"}</td>
+                                                <td>{user.email}</td>
 
                                                 <td>
                                                     <button
-                                                        className={`user-status-btn ${
-                                                            status === "Blocked"
+                                                        className={`user-status-btn ${status === "Blocked"
                                                                 ? "blocked"
                                                                 : "active"
-                                                        }`}
+                                                            }`}
                                                         onClick={() =>
                                                             handleStatusChange(user)
                                                         }

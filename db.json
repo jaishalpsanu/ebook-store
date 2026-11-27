@@ -10,7 +10,7 @@
       "reviews": 220,
       "description": "Timeless lessons about wealth, greed, and happiness.",
       "image": "https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg",
-      "stock": 18,
+      "stock": 10,
       "isDeleted": true
     },
     {
@@ -199,6 +199,12 @@
       "password": "ijaaas",
       "id": "MAcLyIFOD7s",
       "status": "Active"
+    },
+    {
+      "name": "ranishad",
+      "email": "ranishad@gmail.com",
+      "password": "ranishad",
+      "id": "_c5xcEUfcQI"
     }
   ],
   "carts": [
@@ -236,6 +242,11 @@
       "userId": "MAcLyIFOD7s",
       "items": [],
       "id": "1DspV42Jwj0"
+    },
+    {
+      "userId": "_c5xcEUfcQI",
+      "items": [],
+      "id": "r6RUq5jm_60"
     }
   ],
   "wishlists": [
@@ -357,6 +368,11 @@
         }
       ],
       "id": "DheSvpk2t_E"
+    },
+    {
+      "userId": "_c5xcEUfcQI",
+      "items": [],
+      "id": "qoVlpdmRmAY"
     }
   ],
   "orders": [
@@ -581,6 +597,31 @@
       "date": "2026-11-25T05:53:55.029Z",
       "status": "Placed",
       "id": "GDUNwLeRezA"
+    },
+    {
+      "userId": "_c5xcEUfcQI",
+      "items": [
+        {
+          "id": "1",
+          "title": "Psychology of Money",
+          "author": "Morgan Housel",
+          "category": "Finance",
+          "price": 380,
+          "rating": 4.9,
+          "reviews": 220,
+          "description": "Timeless lessons about wealth, greed, and happiness.",
+          "image": "https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg",
+          "stock": 1,
+          "isDeleted": true,
+          "quantity": 1
+        }
+      ],
+      "address": "vellichira",
+      "phone": "1239874560",
+      "total": 380,
+      "date": "2026-11-26T09:31:50.739Z",
+      "status": "Placed",
+      "id": "oAV18LTHa70"
     }
   ],
   "admins": [
