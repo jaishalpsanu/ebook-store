@@ -52,13 +52,13 @@ function Products() {
   })
 
 
-   //FILTERING LOW,HIGH
+  //FILTERING LOW,HIGH
   if (sort === "low") {
     filteredProducts = [...filteredProducts].sort(
       (a, b) => Number(a.price) - Number(b.price)
     )
   }
-  
+
   if (sort === "high") {
     filteredProducts = [...filteredProducts].sort(
       (a, b) => Number(b.price) - Number(a.price)
@@ -213,9 +213,13 @@ function Products() {
                   <p className="text-green-700 font-bold text-xl mt-2">
                     ₹{book.price}
                   </p>
-
-                  <p className="text-sm mt-2">
-                    Stock: {book.stock}
+                  <p>
+                    {Number(book.stock) <= 5
+                      ? "Only left "+(book.stock)
+                      : Number(book.stock) <= 0?
+                      "out of stock":""
+                       
+                       }
                   </p>
 
                   <button
@@ -230,17 +234,16 @@ function Products() {
                   <button
                     onClick={() => handleAddToCart(book)}
                     disabled={isInCart || Number(book.stock) <= 0}
-                    className={`w-full mt-3 py-2 rounded-lg text-white ${
-                      isInCart || Number(book.stock) <= 0
+                    className={`w-full mt-3 py-2 rounded-lg text-white ${isInCart || Number(book.stock) <= 0
                         ? "bg-gray-400"
                         : "bg-green-700 hover:bg-green-800"
-                    }`}
+                      }`}
                   >
                     {Number(book.stock) <= 0
-                      ? "Out of Stock"
+                      ? "out of stock"
                       : isInCart
-                      ? "Added to Cart"
-                      : "Add to Cart"}
+                        ? "Added to Cart"
+                        : "Add to Cart"}
                   </button>
                 </div>
               </div>

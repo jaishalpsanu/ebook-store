@@ -1,12 +1,7 @@
 
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit"
 
-import {
-    getProducts,
-    addProduct,
-    editProduct,
-    deleteProduct
-} from "../services/productService"
+import {getProducts,addProduct,editProduct,deleteProduct} from "../services/productService"
 
 
 // Fetch products

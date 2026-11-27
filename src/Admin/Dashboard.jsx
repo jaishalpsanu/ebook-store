@@ -26,9 +26,8 @@ function Dashboard() {
 
     // Total Revenue
 
-    const totalRevenue = orders.filter((order)=>order.status==="Delivered")
-    
-.reduce((total, order) => {
+    const totalRevenue = orders.filter((order)=>
+        order.status==="Delivered").reduce((total, order) => {
 
         return total + Number(order.total)
     }, 0)
@@ -50,8 +49,7 @@ function Dashboard() {
     const cancelledOrders = orders.filter(
         (order) => order.status === "Cancelled").length
 
-    // Recent 5 Orders
-    const recentOrders = [...orders].slice(-5).reverse()
+
 
     return (
         <div className="dashboard">

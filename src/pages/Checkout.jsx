@@ -6,7 +6,7 @@ import { useNavigate } from "react-router-dom"
 import { placeOrder } from "../features/orderSlice"
 import { clearCart } from "../features/cartSlice"
 import { useAuth } from "../context/AuthContext"
-
+import axios from "axios"
 
 function Checkout() {
   const dispatch = useDispatch()
@@ -51,6 +51,15 @@ function Checkout() {
 
     try {
       await dispatch(placeOrder(orderData)).unwrap()
+
+
+   await Promise.all(
+  cart.map((book) =>
+    axios.patch(`http://localhost:3000/products/${book.id}`, {
+      stock: book.stock - book.quantity,
+    })
+  )
+)
 
       dispatch(clearCart())
 

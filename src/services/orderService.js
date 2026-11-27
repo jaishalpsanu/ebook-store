@@ -13,7 +13,8 @@ export const createOrder = async (orderData) => {
 export const changeOrderStatus = async (id, status) => {
     const res = await axios.patch(
         `http://localhost:3000/orders/${id}`,
-        { status }
+        { status },
+
     )
     return res.data
 }

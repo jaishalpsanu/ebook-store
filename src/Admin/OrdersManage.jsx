@@ -48,8 +48,8 @@ function OrdersManage() {
 
     const getUserEmail = (order) => {
 
-        if (order.email || order.userEmail) {
-            return order.email || order.userEmail
+        if (order.email ) {
+            return order.email 
         }
 
         const user = users.find(
