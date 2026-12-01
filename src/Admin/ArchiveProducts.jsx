@@ -1,5 +1,5 @@
 
-import { useEffect } from "react"
+import { useEffect, useMemo } from "react"
 import { useSelector, useDispatch } from "react-redux"
 
 import {fetchProducts,updateProduct,permanentDeleteProduct} from "../features/productSlice"
@@ -12,8 +12,9 @@ function ArchiveProducts() {
 
     const products = useSelector((state) => state.products.items)
 
-    const archivedProducts = products.filter(
-        (product) => product.isDeleted
+    const archivedProducts = useMemo(
+        () => products.filter((product) => product.isDeleted),
+        [products]
     )
 
     useEffect(() => {

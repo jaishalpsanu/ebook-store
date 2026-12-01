@@ -10,6 +10,10 @@ import { AuthProvider } from "./context/AuthContext";
 import App from "./App";
 import "./index.css";
 
+if (localStorage.getItem("theme") === "dark") {
+  document.documentElement.classList.add("dark-theme")
+}
+
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <Provider store={store}>

@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import axios from "axios"
 
@@ -63,25 +63,30 @@ function OrdersManage() {
 
     const totalOrders = items.length
 
-    const pendingOrders = items.filter(
-        (order) => order.status?.toLowerCase() === "pending"
-    ).length
+    const orderCounts = useMemo(
+        () =>
+            items.reduce(
+                (counts, order) => {
+                    const status = order.status?.toLowerCase()
 
-    const processingOrders = items.filter(
-        (order) => order.status?.toLowerCase() === "processing"
-    ).length
+                    if (status === "pending") counts.pending += 1
+                    if (status === "processing") counts.processing += 1
+                    if (status === "shipped") counts.shipped += 1
+                    if (status === "delivered") counts.delivered += 1
+                    if (status === "cancelled") counts.cancelled += 1
 
-    const shippedOrders = items.filter(
-        (order) => order.status?.toLowerCase() === "shipped"
-    ).length
-
-    const deliveredOrders = items.filter(
-        (order) => order.status?.toLowerCase() === "delivered"
-    ).length
-
-    const cancelledOrders = items.filter(
-        (order) => order.status?.toLowerCase() === "cancelled"
-    ).length
+                    return counts
+                },
+                {
+                    pending: 0,
+                    processing: 0,
+                    shipped: 0,
+                    delivered: 0,
+                    cancelled: 0,
+                }
+            ),
+        [items]
+    )
 
     // PAGINATION
 
@@ -89,9 +94,9 @@ function OrdersManage() {
 
     const startIndex = (currentPage - 1) * ordersPerPage
 
-    const currentOrders = items.slice(
-        startIndex,
-        startIndex + ordersPerPage
+    const currentOrders = useMemo(
+        () => items.slice(startIndex, startIndex + ordersPerPage),
+        [items, startIndex]
     )
 
     return (
@@ -117,31 +122,31 @@ function OrdersManage() {
                 <div className="summary-card pending-card">
                     <div className="summary-icon">◷</div>
                     <p>Pending Orders</p>
-                    <h2>{pendingOrders}</h2>
+                    <h2>{orderCounts.pending}</h2>
                 </div>
 
                 <div className="summary-card processing-card">
                     <div className="summary-icon">⚙</div>
                     <p>Processing Orders</p>
-                    <h2>{processingOrders}</h2>
+                    <h2>{orderCounts.processing}</h2>
                 </div>
 
                 <div className="summary-card shipped-card">
                     <div className="summary-icon">➤</div>
                     <p>Shipped Orders</p>
-                    <h2>{shippedOrders}</h2>
+                    <h2>{orderCounts.shipped}</h2>
                 </div>
 
                 <div className="summary-card delivered-card">
                     <div className="summary-icon">✓</div>
                     <p>Delivered Orders</p>
-                    <h2>{deliveredOrders}</h2>
+                    <h2>{orderCounts.delivered}</h2>
                 </div>
 
                 <div className="summary-card cancelled-card">
                     <div className="summary-icon">✕</div>
                     <p>Cancelled Orders</p>
-                    <h2>{cancelledOrders}</h2>
+                    <h2>{orderCounts.cancelled}</h2>
                 </div>
 
             </div>

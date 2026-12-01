@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { useDispatch, useSelector } from "react-redux"
 import { fetchUsers, updateUserStatus } from "../features/userSlice"
 import "./css/UsersManage.css"
@@ -31,25 +31,30 @@ function UserManage() {
     }
 
     // Search by name only
-    const filteredUsers = users.filter((user) => {
-        const name =user.name
+    const filteredUsers = useMemo(
+        () => users.filter((user) => {
+            const name = user.name
 
-        return name.toLowerCase().includes(search.toLowerCase())
-    })
+            return name.toLowerCase().includes(search.toLowerCase())
+        }),
+        [users, search]
+    )
 
     // Pagination
     const totalPages = Math.ceil(filteredUsers.length / usersPerPage)
 
     const startIndex = (currentPage - 1) * usersPerPage
 
-    const currentUsers = filteredUsers.slice(
-        startIndex,
-        startIndex + usersPerPage
+    const currentUsers = useMemo(
+        () => filteredUsers.slice(startIndex, startIndex + usersPerPage),
+        [filteredUsers, startIndex]
     )
 
     // Summary
-    const blockedUsers = users.filter((user) =>
-         user.status === "Blocked").length
+    const blockedUsers = useMemo(
+        () => users.filter((user) => user.status === "Blocked").length,
+        [users]
+    )
 
     const handleSearch = (value) => {
         setSearch(value)

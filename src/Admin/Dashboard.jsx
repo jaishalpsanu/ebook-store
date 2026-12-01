@@ -1,5 +1,5 @@
 
-import { useEffect } from "react"
+import { useEffect, useMemo } from "react"
 import { useDispatch, useSelector } from "react-redux"
 
 import { fetchProducts } from "../features/productSlice"
@@ -26,28 +26,33 @@ function Dashboard() {
 
     // Total Revenue
 
-    const totalRevenue = orders.filter((order)=>
-        order.status==="Delivered").reduce((total, order) => {
+    const orderSummary = useMemo(
+        () =>
+            orders.reduce(
+                (summary, order) => {
+                    if (order.status === "Delivered") {
+                        summary.totalRevenue += Number(order.total)
+                    }
 
-        return total + Number(order.total)
-    }, 0)
+                    if (order.status === "Pending") summary.pendingOrders += 1
+                    if (order.status === "Processing") summary.processingOrders += 1
+                    if (order.status === "Shipped") summary.shippedOrders += 1
+                    if (order.status === "Delivered") summary.deliveredOrders += 1
+                    if (order.status === "Cancelled") summary.cancelledOrders += 1
 
-
-    // Order Status Count
-    const pendingOrders = orders.filter(
-        (order) => order.status === "Pending").length
-
-    const processingOrders = orders.filter(
-        (order) => order.status === "Processing").length
-
-    const shippedOrders = orders.filter(
-        (order) => order.status === "Shipped").length
-
-    const deliveredOrders = orders.filter(
-        (order) => order.status === "Delivered").length
-
-    const cancelledOrders = orders.filter(
-        (order) => order.status === "Cancelled").length
+                    return summary
+                },
+                {
+                    totalRevenue: 0,
+                    pendingOrders: 0,
+                    processingOrders: 0,
+                    shippedOrders: 0,
+                    deliveredOrders: 0,
+                    cancelledOrders: 0,
+                }
+            ),
+        [orders]
+    )
 
 
 
@@ -84,7 +89,7 @@ function Dashboard() {
                 <div className="dashboard-card">
                     <div className="card-icon">💰</div>
                     <h3>Total Revenue</h3>
-                    <h2>₹{totalRevenue}</h2>
+                    <h2>₹{orderSummary.totalRevenue}</h2>
                 </div>
 
             </div>
@@ -99,27 +104,27 @@ function Dashboard() {
 
                     <div className="status-card pending">
                         <h3>Pending</h3>
-                        <h2>{pendingOrders}</h2>
+                        <h2>{orderSummary.pendingOrders}</h2>
                     </div>
 
                     <div className="status-card processing">
                         <h3>Processing</h3>
-                        <h2>{processingOrders}</h2>
+                        <h2>{orderSummary.processingOrders}</h2>
                     </div>
 
                     <div className="status-card shipped">
                         <h3>Shipped</h3>
-                        <h2>{shippedOrders}</h2>
+                        <h2>{orderSummary.shippedOrders}</h2>
                     </div>
 
                     <div className="status-card delivered">
                         <h3>Delivered</h3>
-                        <h2>{deliveredOrders}</h2>
+                        <h2>{orderSummary.deliveredOrders}</h2>
                     </div>
 
                     <div className="status-card cancelled">
                         <h3>Cancelled</h3>
-                        <h2>{cancelledOrders}</h2>
+                        <h2>{orderSummary.cancelledOrders}</h2>
                     </div>
 
                 </div>

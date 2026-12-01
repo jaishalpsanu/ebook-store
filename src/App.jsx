@@ -1,33 +1,34 @@
 
-import { Routes, Route, Outlet,Navigate } from "react-router-dom"
+import { lazy, Suspense } from "react"
+import { Routes, Route, Outlet, Navigate } from "react-router-dom"
 
 // REUSABLE COMPONENTS
 import Navbar from "./components/Navbar"
 import Footer from "./components/Footer"
 import ProtectedRoute from "./components/ProtectedRoute"
 import UserDataSync from "./components/UserDataSync"
+import Layout from "./Admin/Layout"
+import AdminProtectedRoute from "./Admin/AdminProtectedRoute"
 
 // USER PAGES
-import Home from "./pages/Home"
-import Products from "./pages/Products"
-import About from "./pages/About"
-import BookDetails from "./pages/BookDetails"
-import Wishlist from "./pages/Wishlist"
-import Cart from "./pages/Cart"
-import Login from "./pages/Login"
-import Register from "./pages/Register"
-import Checkout from "./pages/Checkout"
-import Orders from "./pages/Orders"
+const Home = lazy(() => import("./pages/Home"))
+const Products = lazy(() => import("./pages/Products"))
+const About = lazy(() => import("./pages/About"))
+const BookDetails = lazy(() => import("./pages/BookDetails"))
+const Wishlist = lazy(() => import("./pages/Wishlist"))
+const Cart = lazy(() => import("./pages/Cart"))
+const Login = lazy(() => import("./pages/Login"))
+const Register = lazy(() => import("./pages/Register"))
+const Checkout = lazy(() => import("./pages/Checkout"))
+const Orders = lazy(() => import("./pages/Orders"))
 
-// ADMIN LAYOUT
-import Layout from "./Admin/Layout"
-import ProductsManage from "./Admin/ProductsManage"
-import OrdersManage from "./Admin/OrdersManage"
-import UserManage from "./Admin/usersManage"
-import Dashboard from "./Admin/Dashboard"
-import AdminLogin from "./Admin/AdminLogin"
-import AdminProtectedRoute from "./Admin/AdminProtectedRoute"
-import ArchiveProducts from "./Admin/ArchiveProducts"
+// ADMIN PAGES
+const ProductsManage = lazy(() => import("./Admin/ProductsManage"))
+const OrdersManage = lazy(() => import("./Admin/OrdersManage"))
+const UserManage = lazy(() => import("./Admin/usersManage"))
+const Dashboard = lazy(() => import("./Admin/Dashboard"))
+const AdminLogin = lazy(() => import("./Admin/AdminLogin"))
+const ArchiveProducts = lazy(() => import("./Admin/ArchiveProducts"))
 // USER LAYOUT
 function Redirectlogin(){
     const user = localStorage.getItem("user")
@@ -41,7 +42,9 @@ function UserLayout() {
 
             <Navbar />
 
-            <Outlet />
+            <Suspense fallback={<p className="text-center py-20">Loading page...</p>}>
+                <Outlet />
+            </Suspense>
 
             <Footer />
         </>
@@ -113,7 +116,14 @@ function App() {
             <Route path="/admin">
 
                 {/* Admin Login */}
-                <Route index element={<AdminLogin />} />
+                <Route
+                    index
+                    element={
+                        <Suspense fallback={<p className="text-center py-20">Loading page...</p>}>
+                            <AdminLogin />
+                        </Suspense>
+                    }
+                />
 
                 {/* Protected Admin Pages */}
                 <Route element={<AdminProtectedRoute />}>

@@ -100,7 +100,7 @@ function ProductForm({ product, onClose }) {
 
             onClose()
 
-        } catch (error) {
+        } catch {
             alert(product? "Failed to update product": "Failed to add product")
         } finally {
             setLoading(false)

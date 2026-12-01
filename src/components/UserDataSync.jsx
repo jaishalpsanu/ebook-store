@@ -18,20 +18,19 @@ function UserDataSync() {
 
   useEffect(() => {
     if (!user || !dataReady) return
-//SAVE USER CART AND WISHLIST
-    const saveData = async () => {
-      try {
-        await Promise.all([
-          saveCart(user.id, cart),
-          saveWishlist(user.id, wishlist),
-        ])
-      } catch (error) {
-        console.error("Unable to save user data:", error)
-      }
-    }
 
-    saveData()
-  }, [user, dataReady, cart, wishlist])
+    saveCart(user.id, cart).catch((error) => {
+      console.error("Unable to save user data:", error)
+    })
+  }, [user, dataReady, cart])
+
+  useEffect(() => {
+    if (!user || !dataReady) return
+
+    saveWishlist(user.id, wishlist).catch((error) => {
+      console.error("Unable to save user data:", error)
+    })
+  }, [user, dataReady, wishlist])
 
   return null
 }

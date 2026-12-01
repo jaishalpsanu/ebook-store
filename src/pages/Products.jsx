@@ -1,6 +1,6 @@
 
-import { useEffect, useState } from "react"
-import { useDispatch, useSelector } from "react-redux"
+import { useEffect, useMemo, useState } from "react"
+import { shallowEqual, useDispatch, useSelector } from "react-redux"
 import { useNavigate, useLocation } from "react-router-dom"
 
 import { fetchProducts } from "../features/productSlice"
@@ -18,7 +18,10 @@ function Products() {
   const products = useSelector((state) => state.products.items)
   const loading = useSelector((state) => state.products.loading)
   const wishlist = useSelector((state) => state.wishlist.wishlist)
-  const cart = useSelector((state) => state.cart.cart)
+  const cartBookIds = useSelector(
+    (state) => state.cart.cart.map((book) => book.id),
+    shallowEqual
+  )
 
   const [search, setSearch] = useState("")
   const [category, setCategory] = useState("All")
@@ -33,37 +36,40 @@ function Products() {
     }
   }, [dispatch, products.length])
 
-  const categories = [
-    "All",
-    ...new Set(products.map((book) => book.category)),
-  ]
+  const categories = useMemo(
+    () => ["All", ...new Set(products.map((book) => book.category))],
+    [products]
+  )
 
 
   //SEARCH AND CATEGORY FILTER
-  let filteredProducts = products.filter((book) => {
-    const matchSearch = book.title
-      .toLowerCase()
-      .includes(search.toLowerCase())
+  const filteredProducts = useMemo(() => {
+    let filtered = products.filter((book) => {
+      const matchSearch = book.title
+        .toLowerCase()
+        .includes(search.toLowerCase())
 
-    const matchCategory =
-      category === "All" || book.category === category
+      const matchCategory =
+        category === "All" || book.category === category
 
-    return matchSearch && matchCategory
-  })
+      return matchSearch && matchCategory
+    })
 
+    //FILTERING LOW,HIGH
+    if (sort === "low") {
+      filtered = [...filtered].sort(
+        (a, b) => Number(a.price) - Number(b.price)
+      )
+    }
 
-  //FILTERING LOW,HIGH
-  if (sort === "low") {
-    filteredProducts = [...filteredProducts].sort(
-      (a, b) => Number(a.price) - Number(b.price)
-    )
-  }
+    if (sort === "high") {
+      filtered = [...filtered].sort(
+        (a, b) => Number(b.price) - Number(a.price)
+      )
+    }
 
-  if (sort === "high") {
-    filteredProducts = [...filteredProducts].sort(
-      (a, b) => Number(b.price) - Number(a.price)
-    )
-  }
+    return filtered
+  }, [products, search, category, sort])
 
   //PAGINATION
   const totalPages = Math.ceil(
@@ -72,9 +78,9 @@ function Products() {
 
   const startIndex = (page - 1) * perPage
 
-  const displayedProducts = filteredProducts.slice(
-    startIndex,
-    startIndex + perPage
+  const displayedProducts = useMemo(
+    () => filteredProducts.slice(startIndex, startIndex + perPage),
+    [filteredProducts, startIndex]
   )
 
 
@@ -179,8 +185,8 @@ function Products() {
             const isWishlisted = wishlist.some(
               (item) => item.id === book.id)
 
-            const isInCart = cart.some(
-              (item) => item.id === book.id)
+            const isInCart = cartBookIds.some(
+              (id) => id === book.id)
 
             return (
               <div
@@ -213,14 +219,15 @@ function Products() {
                   <p className="text-green-700 font-bold text-xl mt-2">
                     ₹{book.price}
                   </p>
-                  <p>
-                    {Number(book.stock) <= 5
-                      ? "Only left "+(book.stock)
-                      : Number(book.stock) <= 0?
-                      "out of stock":""
-                       
-                       }
-                  </p>
+                  {Number(book.stock) <= 0 ? (
+                    <p className="text-red-600 font-semibold mt-2">
+                      Out of stock
+                    </p>
+                  ) : Number(book.stock) <= 5 ? (
+                    <p className="text-red-600 font-semibold mt-2">
+                      Only {book.stock} left
+                    </p>
+                  ) : null}
 
                   <button
                     onClick={() => handleWishlist(book)}

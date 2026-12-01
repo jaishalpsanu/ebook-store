@@ -1,7 +1,7 @@
 
-import { useEffect } from "react"
+import { useEffect, useMemo } from "react"
 import { useNavigate, useLocation } from "react-router-dom"
-import { useDispatch, useSelector } from "react-redux"
+import { shallowEqual, useDispatch, useSelector } from "react-redux"
 
 import { fetchProducts } from "../features/productSlice"
 import { toggleWishlist } from "../features/wishlistSlice"
@@ -22,7 +22,10 @@ function TopRatedBooks() {
 
   const wishlist = useSelector((state) => state.wishlist.wishlist)
 
-  const cart = useSelector((state) => state.cart.cart)
+  const cartBookIds = useSelector(
+    (state) => state.cart.cart.map((book) => book.id),
+    shallowEqual
+  )
 
   useEffect(() => {
     if (books.length === 0) {
@@ -30,9 +33,12 @@ function TopRatedBooks() {
     }
   }, [dispatch, books.length])
 
-  const topBooks = [...books]
-    .sort((a, b) => Number(b.rating) - Number(a.rating))
-    .slice(0, 5)
+  const topBooks = useMemo(
+    () => [...books]
+      .sort((a, b) => Number(b.rating) - Number(a.rating))
+      .slice(0, 5),
+    [books]
+  )
 
   const handleAddToCart = (book) => {
     if (!user) {
@@ -91,8 +97,8 @@ function TopRatedBooks() {
               (item) => item.id === book.id
             );
 
-            const isInCart = cart.some(
-              (item) => item.id === book.id
+            const isInCart = cartBookIds.some(
+              (id) => id === book.id
             );
 
             return (

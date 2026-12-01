@@ -1,23 +1,40 @@
 
 import logo from "../assets/ebook-logo.png"
+import { memo, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { useSelector } from "react-redux"
 import { useAuth } from "../context/AuthContext"
 
-function Navbar() {
+const CartCount = memo(function CartCount() {
+  const cartCount = useSelector((state) =>
+    state.cart.cart.reduce((total, book) => total + book.quantity, 0)
+  )
+
+  return cartCount > 0 ? (
+    <span className="absolute -top-2 -right-3 bg-green-700 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+      {cartCount}
+    </span>
+  ) : null
+})
+
+function NavbarComponent() {
   const navigate = useNavigate()
 
   const { user, logout } = useAuth()
 
+  const [isDarkMode, setIsDarkMode] = useState(
+    () => localStorage.getItem("theme") === "dark"
+  )
+
   const wishlist = useSelector((state) => state.wishlist.wishlist
   )
 
-  const cart = useSelector((state) => state.cart.cart
-  )
-
-  const cartCount = cart.reduce((total, book) => total + book.quantity,
-    0
-  )
+  const handleThemeToggle = () => {
+    const nextIsDarkMode = !isDarkMode
+    localStorage.setItem("theme", nextIsDarkMode ? "dark" : "light")
+    document.documentElement.classList.toggle("dark-theme", nextIsDarkMode)
+    setIsDarkMode(nextIsDarkMode)
+  }
 
   const handleLogout = () => {
     logout()
@@ -73,12 +90,7 @@ function Navbar() {
               className="relative text-3xl text-green-700"
             >
               🛒
-
-              {cartCount > 0 && (
-                <span className="absolute -top-2 -right-3 bg-green-700 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
-                  {cartCount}
-                </span>
-              )}
+              <CartCount />
             </Link>
           </>
         )}
@@ -86,6 +98,14 @@ function Navbar() {
       </div>
 
       <div className="flex items-center gap-3">
+        <button
+          type="button"
+          onClick={handleThemeToggle}
+          aria-label={isDarkMode ? "Switch to light mode" : "Switch to dark mode"}
+          className="theme-toggle border border-green-600 text-green-700 px-3 py-2 rounded-lg"
+        >
+          {isDarkMode ? "☀️ Light" : "🌙 Dark"}
+        </button>
 
         {user ? (
           <>
@@ -124,4 +144,4 @@ function Navbar() {
   );
 }
 
-export default Navbar;
+export default memo(NavbarComponent)

@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { useSelector, useDispatch } from "react-redux"
 
 import {
@@ -21,8 +21,9 @@ function ProductsManage() {
     const error = useSelector((state) => state.products.error)
 
 
-    const activeProducts = products.filter(
-        (product) => !product.isDeleted
+    const activeProducts = useMemo(
+        () => products.filter((product) => !product.isDeleted),
+        [products]
     )
 
     const [showForm, setShowForm] = useState(false)
@@ -56,10 +57,14 @@ function ProductsManage() {
     }
 
     // Search
-    const filteredProducts = activeProducts.filter((product) =>
-        (product.title || "")
-            .toLowerCase()
-            .includes(search.toLowerCase())
+    const filteredProducts = useMemo(
+        () =>
+            activeProducts.filter((product) =>
+                (product.title || "")
+                    .toLowerCase()
+                    .includes(search.toLowerCase())
+            ),
+        [activeProducts, search]
     )
 
     // Pagination
@@ -68,7 +73,10 @@ function ProductsManage() {
 
     const firstIndex = (currentPage - 1) * productsPerPage
 
-    const currentProducts = filteredProducts.slice(firstIndex, firstIndex + productsPerPage)
+    const currentProducts = useMemo(
+        () => filteredProducts.slice(firstIndex, firstIndex + productsPerPage),
+        [filteredProducts, firstIndex]
+    )
 
     // Delete
     const handleDelete = async (id) => {
@@ -88,7 +96,7 @@ function ProductsManage() {
                 setCurrentPage(currentPage - 1)
             }
 
-        } catch (error) {
+        } catch {
             alert("Failed to delete product")
         }
     }

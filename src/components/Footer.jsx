@@ -1,4 +1,6 @@
 
+import { memo } from "react"
+
 function Footer() {
   return (
     <footer className="bg-green-900 text-white py-8 text-center">
@@ -19,4 +21,4 @@ function Footer() {
   );
 }
 
-export default Footer;
+export default memo(Footer)

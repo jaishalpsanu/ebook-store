@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react"
 import { useParams, useNavigate, useLocation } from "react-router-dom"
-import { useDispatch, useSelector } from "react-redux"
+import { shallowEqual, useDispatch, useSelector } from "react-redux"
 
 import { getProductById } from "../services/productService"
 import { toggleWishlist } from "../features/wishlistSlice"
@@ -21,7 +21,10 @@ function BookDetails() {
 
   const wishlist = useSelector((state) => state.wishlist.wishlist)
 
-  const cart = useSelector((state) => state.cart.cart)
+  const cartBookIds = useSelector(
+    (state) => state.cart.cart.map((item) => item.id),
+    shallowEqual
+  )
 
   const [book, setBook] = useState(null)
   const [quantity, setQuantity] = useState(1)
@@ -55,8 +58,8 @@ function BookDetails() {
   )
 
   // CHECK CART
-  const isInCart = cart.some(
-    (item) => String(item.id) === String(id)
+  const isInCart = cartBookIds.some(
+    (bookId) => String(bookId) === String(id)
   )
 
   // WISHLIST

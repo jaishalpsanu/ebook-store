@@ -1,6 +1,7 @@
 
 import { Link, Outlet, useNavigate } from "react-router-dom"
 import { useDispatch } from "react-redux"
+import { Suspense } from "react"
 import { adminLogout } from "../features/adminAuthSlice"
 import "./css/Layout.css"
 
@@ -37,7 +38,9 @@ function Layout() {
 
             </aside>
 
-            <Outlet />
+            <Suspense fallback={<p className="text-center py-20">Loading page...</p>}>
+                <Outlet />
+            </Suspense>
 
         </div>
     )

@@ -9,3 +9,76 @@ html, body, #root {
   min-height: 100%;
   margin: 0;
 }
+
+.dark-theme {
+  color-scheme: dark;
+}
+
+.dark-theme body {
+  background-color: #111827;
+  color: #e5e7eb;
+}
+
+.dark-theme .bg-white {
+  background-color: #1f2937;
+}
+
+.dark-theme .bg-green-50,
+.dark-theme .bg-gray-50 {
+  background-color: #111827;
+}
+
+.dark-theme .bg-gray-100 {
+  background-color: #374151;
+}
+
+.dark-theme .bg-gray-200 {
+  background-color: #4b5563;
+}
+
+.dark-theme .text-gray-800 {
+  color: #f3f4f6;
+}
+
+.dark-theme .text-gray-700 {
+  color: #e5e7eb;
+}
+
+.dark-theme .text-gray-600 {
+  color: #d1d5db;
+}
+
+.dark-theme .text-gray-500 {
+  color: #9ca3af;
+}
+
+.dark-theme .text-green-800 {
+  color: #86efac;
+}
+
+.dark-theme .text-green-700 {
+  color: #4ade80;
+}
+
+.dark-theme .border-gray-300 {
+  border-color: #4b5563;
+}
+
+.dark-theme input,
+.dark-theme select,
+.dark-theme textarea {
+  background-color: #1f2937;
+  border-color: #4b5563;
+  color: #f9fafb;
+}
+
+.dark-theme input::placeholder,
+.dark-theme textarea::placeholder {
+  color: #9ca3af;
+}
+
+.dark-theme .theme-toggle {
+  background-color: #1f2937;
+  border-color: #4b5563;
+  color: #f9fafb;
+}

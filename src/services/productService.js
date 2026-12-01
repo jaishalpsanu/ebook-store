@@ -24,6 +24,6 @@ export const editProduct = async (id, productData) => {
 
 // Delete product
 export const deleteProduct = async (id) => {
-    const response = await api.delete(`/products/${id}`)
+    await api.delete(`/products/${id}`)
     return id
 }
