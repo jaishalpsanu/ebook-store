@@ -5,7 +5,7 @@ import { useDispatch } from "react-redux"
 
 import { useAuth } from "../context/AuthContext"
 import { addToCart } from "../features/cartSlice"
-import { toggleWishlist } from "../features/wishlistSlice"
+import { toggleWishlist } from "../features/WishlistSlice"
 
 function Login() {
   const navigate = useNavigate()

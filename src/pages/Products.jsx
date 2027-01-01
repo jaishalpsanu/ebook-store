@@ -4,7 +4,7 @@ import { shallowEqual, useDispatch, useSelector } from "react-redux"
 import { useNavigate, useLocation } from "react-router-dom"
 
 import { fetchProducts } from "../features/productSlice"
-import { toggleWishlist } from "../features/wishlistSlice"
+import { toggleWishlist } from "../features/WishlistSlice"
 import { addToCart } from "../features/cartSlice"
 import { useAuth } from "../context/AuthContext"
 

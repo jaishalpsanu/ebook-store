@@ -3,7 +3,7 @@ import { configureStore } from "@reduxjs/toolkit"
 
 import productReducer from "./productSlice"
 import cartReducer from "./cartSlice"
-import wishlistReducer from "./wishlistSlice"
+import wishlistReducer from "./WishlistSlice"
 import authReducer from "./authSlice"
 import orderReducer from "./orderSlice"
 import userReducer from "./userSlice"

@@ -2,7 +2,7 @@
 import { useDispatch, useSelector } from "react-redux"
 import { useNavigate } from "react-router-dom"
 
-import { toggleWishlist } from "../features/wishlistSlice"
+import { toggleWishlist } from "../features/WishlistSlice"
 import { addToCart } from "../features/cartSlice"
 
 function Wishlist() {

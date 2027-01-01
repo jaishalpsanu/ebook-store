@@ -5,7 +5,7 @@ import { useDispatch } from "react-redux"
 
 import { setUser, logoutUser } from "../features/authSlice"
 import { setCart } from "../features/cartSlice"
-import { setWishlist } from "../features/wishlistSlice"
+import { setWishlist } from "../features/WishlistSlice"
 
 import { getUsers, registerUser } from "../services/userService"
 import { getUserData } from "../services/userData"
