@@ -7,13 +7,22 @@ function Home() {
   return (
     <>
       <section
-        className="w-full min-h-[calc(100vh-80px)] flex items-center bg-cover bg-center bg-no-repeat px-6 md:px-16"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)), url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1600')",
-        }}
+        className="home-hero relative isolate w-full min-h-[calc(100vh-80px)] flex items-center overflow-hidden px-6 md:px-16"
       >
-        <div className="max-w-2xl text-white">
+        <video
+          className="home-hero__video"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          poster="https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=1600"
+          aria-hidden="true"
+          tabIndex={-1}
+        >
+          <source src="/book-hero.mp4" type="video/mp4" />
+        </video>
+        <div className="relative z-10 max-w-2xl text-white">
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
             Discover Your Next Favorite Book
